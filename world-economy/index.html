@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>World Economy Review · Illustrative scenarios</title>
+<meta name="description" content="Compare three illustrative economic scenarios through growth, inflation, central banks, credit, markets and fund flows.">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="World Economy Review · Interactive examples">
+<meta property="og:description" content="Three fictional scenarios. Learn how to interpret 19 indicators and five central banks.">
+<link rel="canonical" href="https://konflic.github.io/tmp-host/world-economy/">
+<style>
+:root{--ink:#122b38;--muted:#526773;--line:#cbd6d6;--teal:#026860;--mint:#94e4cf;--paper:#f7f8f4;--accent:#b1421c;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 Arial,sans-serif}
+main,header,footer{max-width:1220px;margin:auto;padding:0 40px}header,.meta,.line,.tools,nav,.row,.summary{display:flex;align-items:center}
+header{height:68px;justify-content:space-between;border-bottom:1px solid var(--ink)}
+button,a{font:inherit;color:inherit;cursor:pointer}button{background:none;border:0;padding:0}a{color:var(--teal);text-underline-offset:3px}a:hover{color:var(--accent)}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #e48242;outline-offset:3px}
+h1,h2,h3,p{margin:0}h1,h2{font:normal clamp(38px,5.1vw,68px)/1.07 var(--serif);letter-spacing:-.043em}
+.brand,.kicker,small,.count{font:700 11px/1.4 Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.brand{font-size:13px;letter-spacing:.19em;display:flex;align-items:center;gap:12px}
+.brand svg{height:27px;width:35px}.tools{gap:20px}.tools button{font-size:13px;font-weight:600}.tools button:hover,.tools a:hover{text-decoration:underline}
+.flag{color:#8e421b;background:#ffebc9;padding:5px 10px;border-radius:4px;letter-spacing:.09em}
+.meta{justify-content:space-between;margin:33px 0 25px;align-items:end;gap:15px}.meta p{color:var(--muted);max-width:276px;font-size:14px}
+nav{flex-wrap:wrap;gap:7px;margin:12px 0 17px}nav button{font-weight:bold;font-size:14px;padding:8px 17px;border-radius:30px;border:1px solid var(--line)}nav button:hover{border-color:var(--teal)}
+nav button[aria-pressed=true]{color:white;border-color:var(--teal);background:var(--teal)}nav small{margin-right:9px;color:var(--muted)}
+.hero{display:grid;grid-template-columns:1.04fr 1fr;gap:34px;background:var(--ink);color:white;padding:35px 38px 31px;border-radius:8px}
+.hero .kicker{color:var(--mint)}h2{font-size:clamp(34px,3.55vw,50px);margin:14px 0}
+.hero p{color:#d8e6e9;max-width:54ch}.watch{border-top:1px solid #496069;padding-top:15px;margin-top:18px;font-size:14px}
+.watch b{color:var(--mint);margin-right:6px}.plot{align-self:center;min-width:0}.plot svg{display:block;width:100%;margin:7px 0 3px}.plot p{font-size:12px;color:#c5d8de}.plot text{fill:#adc3cb;font:13px Arial,sans-serif}.plot .area{font-weight:bold;fill:#dce7ec}.plot .hot{fill:#f6cb90}.plot .now{fill:var(--mint);font-weight:bold}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);margin:22px 0 34px;border-bottom:1px solid var(--line);padding-bottom:22px}
+.strip a{color:var(--ink);text-decoration:none;padding:0 20px;border-left:1px solid var(--line);font-size:13px}
+.strip a:first-child{padding-left:0;border-left:0}.strip a:hover small{text-decoration:underline}
+.strip small{color:var(--teal);letter-spacing:.09em}.strip strong{font:normal 33px/1.25 var(--serif);letter-spacing:-.03em}.strip span{color:var(--muted)}.strip .line{gap:10px;flex-wrap:wrap}
+.content{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(265px,1fr);gap:42px}
+h3{font:normal 29px/1.16 var(--serif);letter-spacing:-.03em}.num{font:bold 12px Arial;letter-spacing:.06em;color:var(--teal);vertical-align:middle;margin-right:10px}
+.prompt{color:var(--muted);margin:6px 0 13px;font-size:14px}
+.group{margin:0 0 36px;break-inside:avoid}.group details:first-of-type{border-top:1px solid var(--ink)}
+details{border-bottom:1px solid var(--line);scroll-margin-top:16px}summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+.row{padding:14px 0;gap:9px}.row:hover .key,details[open] .key{color:var(--teal)}
+.row .name{flex:1}.key{font-weight:bold;font-size:16px}.row span{display:block}.row .sub{font-size:12px;color:var(--muted);margin-top:3px}
+.val,.chg,.country strong{font-variant-numeric:tabular-nums;white-space:nowrap}.val{font-weight:600;width:85px;text-align:right;font-size:18px}.chg{font-size:14px;width:83px;text-align:right;color:var(--muted)}.toggle{color:var(--teal);font-size:22px;width:20px;text-align:center}.toggle:before{content:'+'}details[open] .toggle:before{content:'−'}
+.notes{padding:0 30px 16px 0;line-height:1.5;font-size:15px}.notes p+p{color:var(--muted);margin:6px 0}.notes a,.box a{font-size:13px;font-weight:bold}
+.box{margin:17px 0 0;padding:18px 20px;background:#e6eeea;border-radius:5px;font-size:14px;break-inside:avoid}.box .kicker{color:var(--teal);margin-bottom:10px}
+.countries{display:grid;grid-template-columns:repeat(5,1fr);text-align:left;gap:8px;margin:13px 0}
+.country span,.country strong{display:block}.country span{font-size:12px;color:var(--muted)}.country strong{font-size:18px}
+.bank{display:grid;grid-template-columns:1fr 112px 69px;gap:7px;align-items:baseline;padding:10px 0;border-top:1px solid #bdceca}
+.bank>strong,.bank>span{text-align:right;font-variant-numeric:tabular-nums}.bank div:last-child{grid-column:1/-1;color:var(--muted);line-height:1.35;font-size:13px}.bank a{color:var(--ink);font-size:14px}
+aside .preview{position:sticky;top:15px}.preview{background:#e2eee9;border:1px solid #c1d9d3;border-radius:8px;padding:20px}
+.preview .kicker{color:var(--teal)}.preview article{font-size:15px;margin:15px 0;background:white;box-shadow:0 2px 3px #122b3812;border-radius:13px 13px 13px 2px;padding:18px;line-height:1.42}.preview article p+p{margin-top:12px}
+.preview button{background:var(--teal);color:white;width:100%;padding:9px;font-weight:bold;border-radius:5px;font-size:14px}.preview .foot{font-size:12px;color:#425962;margin-top:10px}
+.guide{display:flex;align-items:baseline;gap:16px;justify-content:space-between;margin:0 0 23px;font-size:14px;color:var(--muted)}.guide button{flex-shrink:0;color:var(--teal);font-weight:600;border-bottom:1px solid currentColor}
+footer{padding-bottom:45px}.footnotes{display:grid;grid-template-columns:1fr 1fr;gap:30px;border-top:1px solid var(--ink);padding-top:18px;font-size:14px;color:var(--muted)}.footnotes .kicker{display:block;color:var(--ink);margin:0 0 8px}
+.printOnly{display:none}
+@media screen and (max-width:950px){.hero{grid-template-columns:1fr 1fr;gap:18px;padding:25px}.hero p{font-size:14px}.plot p{font-size:12px}.content{display:block}main,header,footer{padding-left:24px;padding-right:24px}.meta{display:block}.meta p{margin-top:8px;max-width:none}.preview{max-width:560px;margin:0 auto 25px}}
+@media screen and (max-width:725px){.hero{grid-template-columns:1fr}.meta{margin:22px 0 14px}nav small{width:100%}nav button{font-size:13px;padding:7px 11px}.strip a{padding:0 9px}.strip small{font-size:10px;letter-spacing:.03em}.strip a:last-child{padding-right:0}.strip strong{font-size:23px}.strip .line{display:block}.strip .line span{display:block}.strip{margin:18px 0 24px}.footnotes{display:block}.footnotes p+p{margin-top:16px}.brand{font-size:10px;gap:6px}.brand svg{width:26px}.tools{gap:9px}.tools button{font-size:12px}.flag{font-size:10px;padding:4px}.guide{font-size:13px}}
+@media screen and (max-width:540px){main,header,footer{padding-left:15px;padding-right:15px}.hero{padding:20px 16px}nav{gap:4px}nav button{font-size:12px;padding:7px 8px}.key{font-size:14px}.row{display:grid;grid-template-columns:1fr auto 16px;gap:1px 5px}.name{grid-row:1/3}.val,.chg{width:auto;font-size:16px}.chg{grid-column:2;font-size:13px}.toggle{grid-column:3;grid-row:1/3}.notes{font-size:14px;padding-right:0}.countries{grid-template-columns:repeat(3,1fr)}.country strong{font-size:16px}.bank{grid-template-columns:1fr auto auto;font-size:13px}.bank a,.bank div:first-child{font-size:12px}.box{padding:14px}.strip a{font-size:12px}.strip small{display:block;min-height:30px}.strip strong{font-size:21px}.plot{margin-top:4px}h3{font-size:25px}}
+@page{size:A4;margin:16mm 15mm 16mm;@bottom-right{content:counter(page) "  /  " counter(pages);font:10px Arial;color:#526773}@bottom-left{content:"WORLD ECONOMY REVIEW    /    ILLUSTRATIVE DATA";font:10px Arial;letter-spacing:1px;color:#526773}}
+@media print{
+ *{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{background:white;font-size:10pt}main,header,footer{padding:0}header{height:11mm}.tools button,nav,.row .toggle,.guide,.preview button,.preview .foot{display:none}.meta{margin:5mm 0;display:block}.meta p{max-width:100%}h1{font-size:34pt}.hero{grid-template-columns:1fr 1fr;gap:5mm;padding:6mm}.hero h2{font-size:22pt}.hero p{font-size:10pt}.plot p{font-size:8pt}
+ .strip{margin:6mm 0}.strip strong{font-size:19pt}.content{display:flex;flex-direction:column;gap:0}aside{order:-1}.preview{max-width:none;margin:0;position:static!important;padding:4mm}.preview article{font-size:10pt;margin:3mm 0 0;padding:4mm}.group{break-before:page;break-inside:auto;margin:0}.row{display:flex;padding:7px 0}.key{font-size:11pt}.row .sub{font-size:9pt}.notes{padding-bottom:8px;font-size:10pt;line-height:1.35}.notes p+p{margin:4px 0}.notes a{font-size:9pt}.val{font-size:12pt}.chg{font-size:10pt}.box{padding:4mm}.bank{padding:6px 0}.countries{grid-template-columns:repeat(5,1fr)}
+ .group:nth-child(4) .notes{font-size:9.6pt;line-height:1.26;padding:0 0 5px}
+ .group:nth-child(4) .row{padding:5px 0}
+ .group:nth-child(4) .notes p+p{margin:2px 0}
+ .printOnly{display:block;border-bottom:1px solid var(--ink);padding-bottom:8px;margin:0 0 18px;font-size:9pt;color:var(--teal)}details,.notes{break-inside:avoid}.footnotes{margin-top:6mm;font-size:10pt}
+}
+</style></head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 36 28" aria-hidden="true"><path fill="#026860" d="M1 27V16l7-5v16zm10 0V10l7-5v22zm10 0V6l7-5v26z"/></svg>Station</div><div class="tools"><small class="flag">Illustrative data</small><button onclick="window.print()">Print / PDF</button></div></header>
+<main>
+<div class="meta"><h1>World Economy Review</h1><p>Explore a sample report. All figures and scenarios are fictional. Source links explain the real indicators.</p></div>
+<nav aria-label="Sample scenario"><small>Scenario</small><button>Cooling inflation</button><button>Supply shock</button><button>Demand slowdown</button></nav>
+<section id="story" aria-live="polite"></section>
+<div class="guide"><span>Choose an indicator to see what it measures and when it can mislead. &nbsp; 100 bp = 1 percentage point (pp).</span><button id="all">Expand all</button></div>
+<div class="content"><section id="metrics"></section><aside><div class="preview"><div class="kicker">In brief &nbsp; / &nbsp; Example</div><article id="tg"></article><button id="copy">Copy sample summary</button><div class="foot">Copies this scenario and a link to the full explanation.</div></div></aside></div>
+<noscript>Enable JavaScript locally to view the three sample reports.</noscript>
+</main>
+<footer><div class="footnotes">
+<p><b class="kicker">Reading the numbers</b>One basis point (bp) is 0.01 percentage points (pp). A rate rising from 3% to 3.25% is up 25 bp. Index points refer to the index’s own scale. A positive change is not always good news. Monthly and quarterly changes refer to the last comparable release unless labeled otherwise.</p>
+<p><b class="kicker">About these examples</b>These fictional readings illustrate how to interpret a mix of economic signals. Select a row for definitions, limitations and the original source. Publication schedules vary, so compare figures from the same observation period.</p>
+</div></footer>
+<script>
+
+const scenarios = [
+  {name:"Cooling inflation", title:"Growth holds up as price pressure eases.",
+   lead:"Businesses report more activity and underlying inflation is slowing. Lenders are asking for a smaller risk premium. The weak spot is China, where growth has lost pace.",
+   watch:"If unemployment rises while activity weakens, falling inflation could be a sign of fading demand.",
+   trajectory:[[50.4,0.3],[50.9,0.1],[51.6,-0.1],[52.4,-0.3]],
+   focus:["Business activity","Underlying prices","Credit risk"], ids:["pmi","core","hy"],
+   note:"The ECB cut rates. The Fed held. Both can wait for more evidence on prices and jobs.",
+   brief:"Global activity rose again. The composite PMI climbed from 51.6 to 52.4, and OECD core inflation slowed to 2.8% from 3.1%. US high-yield spreads narrowed 25 bp. That combination fits a gradual cooling of inflation while demand holds up.",
+   risk:"China’s quarterly growth slowed to 0.6%. Watch the next jobs figures for signs of broader weakness."},
+  {name:"Supply shock", title:"Oil climbs while business activity contracts.",
+   lead:"A jump in energy costs coincides with slower activity. Headline inflation has risen faster than core inflation. Another rate increase could put more pressure on borrowers.",
+   watch:"If oil stabilizes but core inflation keeps rising, the shock may be spreading to services and wages.",
+   trajectory:[[52.1,-0.2],[51.2,-0.1],[50.3,0],[49.1,0.2]],
+   focus:["Business activity","Energy costs","Headline prices"], ids:["pmi","brent","cpi"],
+   note:"The Fed raised rates as inflation accelerated. China eased policy. The same energy shock can produce different policy decisions.",
+   brief:"Brent rose 18% in a month while the global composite PMI fell to 49.1. OECD headline inflation accelerated by 0.9 percentage points, core by just 0.2. Energy looks like a plausible source of pressure.",
+   risk:"Look for a second month of higher core inflation. An oil spike alone does not establish a persistent trend."},
+  {name:"Demand slowdown", title:"Weaker demand reaches jobs and credit.",
+   lead:"Survey activity is contracting, unemployment has risen and lenders charge a larger premium for risky debt. Lower energy costs may reflect softer demand.",
+   watch:"A sustained narrowing in credit spreads alongside improving activity would challenge this reading.",
+   trajectory:[[51.3,0.1],[50.1,0],[48.9,-0.2],[47.6,-0.4]],
+   focus:["Business activity","Unemployment","Credit risk"], ids:["pmi","jobs","hy"],
+   note:"Several central banks cut rates. Cheaper policy funding can take time to reach companies when credit risk is rising.",
+   brief:"The composite PMI dropped to 47.6. OECD unemployment rose 0.4 percentage points in three months and US high-yield spreads widened by 145 bp in a month. Rate cuts have yet to coincide with easier credit for riskier borrowers.",
+   risk:"Watch jobs and new orders. A stock rally by itself would be weak evidence of a recovery."}
+];
+const sources = {
+ pmi:["S&P Global · PMI methodology","https://www.spglobal.com/market-intelligence/en/solutions/products/resources/pmi-faq"],
+ gdp:["OECD · Quarterly real GDP","https://data-explorer.oecd.org/vis?df%5Bag%5D=OECD.SDD.NAD&df%5Bds%5D=DisseminateFinalDMZ&df%5Bid%5D=DSD_NAMAIN1%40DF_QNA_EXPENDITURE_GROWTH_G20&df%5Bvs%5D=1.1&dq=Q..ARG%2BAUS%2BBRA%2BCAN%2BCHN%2BFRA%2BDEU%2BIND%2BIDN%2BITA%2BJPN%2BKOR%2BMEX%2BRUS%2BSAU%2BZAF%2BTUR%2BGBR%2BUSA%2BOECD%2BG20%2BG7%2BUSMCA%2BOECDE%2BEA%2BEU..........&lc=en&lo=5&lom=LASTNPERIODS&to%5BTIME_PERIOD%5D=false"],
+ weo:["IMF · World Economic Outlook","https://www.imf.org/en/publications/weo"],
+ cpi:["OECD · Consumer prices","https://www.oecd.org/en/data/indicators/inflation-cpi.html"],
+ jobs:["OECD · Unemployment","https://www.oecd.org/en/data/indicators/unemployment-rate.html"],
+ bis:["BIS · Policy rates","https://data.bis.org/topics/CBPOL"],
+ fed:["Fed · Decisions","https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"],
+ ecb:["ECB · Rates","https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html"],
+ boe:["Bank of England","https://www.bankofengland.co.uk/boeapps/database/Bank-Rate.asp"],
+ boj:["Bank of Japan","https://www.boj.or.jp/en/mopo/mpmdeci/index.htm"],
+ pboc:["PBOC · Operations","https://www.pbc.gov.cn/en/3688229/3688335/3730267/index.html"],
+ credit:["BIS · Global liquidity","https://data.bis.org/topics/GLI"],
+ eq:["MSCI · ACWI","https://www.msci.com/indexes/index/892400/msci-acwi-index"],
+ em:["MSCI · Emerging Markets","https://www.msci.com/indexes/index/891800/msci-emerging-markets-index"],
+ dm:["MSCI · World","https://www.msci.com/indexes/index/990100/msci-world-index"],
+ copper:["World Bank · Commodity prices","https://www.worldbank.org/en/research/commodity-markets"],
+ vix:["Cboe · VIX","https://www.cboe.com/tradable_products/vix/"],
+ flows:["ICI · Worldwide fund tables, example release","https://www.ici.org/statistical-report/ww_q1_26"]
+};
+for (const code of ["DFII10","T10Y2Y","BAMLH0A0HYM2","DTWEXBGS","DCOILBRENTEU"]) sources[code]=["FRED · "+code,"https://fred.stlouisfed.org/series/"+code];
+const groups = [
+ ["Output & employment","Is demand growing, and is that growth reaching households?"],
+ ["Prices & policy","Where is inflation coming from, and how are central banks reacting?"],
+ ["Borrowing conditions","Is it getting easier to finance investment and refinance debt?"],
+ ["Markets & commodities","What is being priced in before the next economic release?"],
+ ["Fund flows","Where did investors commit or withdraw capital during the last reported quarter?"]
+];
+const rows=[];
+function add(g,id,label,period,values,changes,why,caveat,refs){
+ rows.push({g,id,label,period,values,changes,why,caveat,refs:refs.split(" ")});
+}
+add(0,"pmi","Global composite output PMI","Monthly · index vs prior month",
+ ["52.4","49.1","47.6"],["+0.8 pts","−1.2 pts","−1.3 pts"],
+ "A survey of businesses in manufacturing and services. Above 50 means activity expanded from the previous month. A move from 54 to 52 still signals growth, at a slower pace.",
+ "52 does not mean 2% GDP growth. Use GDP to check the scale. Label flash and final surveys separately.","pmi");
+add(0,"gdp","G20 real GDP","Quarterly · growth vs prior quarter",
+ ["+0.7%","+0.2%","−0.2%"],["+0.1 pp","−0.3 pp","−0.5 pp"],
+ "Inflation-adjusted production and spending show whether the expansion reached actual output. The G20 captures large economies and allows a country breakdown.",
+ "This is a quarterly rate, without annualizing. The G20 is a proxy for the world. The figures arrive after the quarter and can be revised.","gdp");
+add(0,"weo","IMF world growth outlook","Release · forecast for one fixed calendar year",
+ ["3.2%","2.7%","2.2%"],["+0.1 pp","−0.4 pp","−0.6 pp"],
+ "The IMF combines country forecasts into a global view. Revisions show whether analysts have raised or lowered the expected path of real output.",
+ "Compare the same target year between two World Economic Outlook releases. A downgrade is compatible with positive growth.","weo");
+add(0,"jobs","OECD unemployment","Monthly · share of labour force, change over 3 months",
+ ["5.0%","5.3%","5.8%"],["flat","+0.1 pp","+0.4 pp"],
+ "A broad rise in people looking for work can weaken income and spending. Compare it with the earlier signal from business surveys.",
+ "A falling rate can also reflect people leaving the labour force. Check participation and employment. OECD countries cover only part of the world.","jobs");
+add(1,"cpi","OECD headline CPI","Monthly · yearly inflation vs prior reading",
+ ["2.6%","4.7%","1.7%"],["−0.4 pp","+0.9 pp","−0.6 pp"],
+ "The full consumer basket shows how quickly living costs are rising. Higher inflation squeezes purchasing power when wages fail to keep up.",
+ "When inflation falls but stays positive, prices keep rising more slowly. Energy, food and an unusual comparison month a year ago can dominate the change.","cpi");
+add(1,"core","OECD core CPI","Monthly · yearly inflation excluding food and energy",
+ ["2.8%","3.4%","2.3%"],["−0.3 pp","+0.2 pp","−0.4 pp"],
+ "Core inflation helps distinguish a temporary energy or food shock from broader price pressure. Compare its direction with headline CPI.",
+ "Rent and services can react slowly. This OECD measure differs from the specific inflation gauges each central bank targets.","cpi");
+const banks=[
+ ["Fed","US · Federal funds target range",["4.00–4.25%","4.50–4.75%","3.00–3.25%"],["Hold","+25 bp","−50 bp"],"US short rates influence the cost of borrowing dollars around the world.","fed"],
+ ["ECB","Euro area · Deposit facility",["2.25%","3.00%","1.50%"],["−25 bp","Hold","−25 bp"],"The deposit rate anchors short-term euro rates and affects bank lending costs.","ecb"],
+ ["BoE","UK · Bank Rate",["3.75%","4.50%","2.75%"],["Hold","+25 bp","−50 bp"],"Compare with UK mortgage resets and services inflation to see pressure on consumers.","boe"],
+ ["BoJ","Japan · Overnight call rate target",["0.75%","1.00%","0.25%"],["Hold","+25 bp","Hold"],"Changes alter the attraction of borrowing yen to buy higher-yielding assets abroad.","boj"],
+ ["PBOC","China · 7-day reverse repo",["1.40%","1.25%","1.00%"],["Hold","−10 bp","−20 bp"],"Short-term funding costs matter for Chinese lending. Check credit demand before inferring higher investment.","pboc"]
+];
+add(2,"real","US 10-year real yield","Daily · inflation-linked Treasury yield, 1 month change",
+ ["1.70%","2.25%","1.05%"],["−15 bp","+40 bp","−55 bp"],
+ "A higher long-term yield after inflation raises the hurdle for investment and lowers the present value of distant profits. It can weigh on equities even when growth is solid.",
+ "This is a US market price. Liquidity and required risk compensation also affect it. It differs from today’s policy rate minus last year’s inflation.","DFII10");
+add(2,"curve","US yield curve · 10Y minus 2Y","Daily · slope and 1 month change",
+ ["+35 bp","−20 bp","+80 bp"],["+10 bp","−15 bp","+60 bp"],
+ "A negative spread means short yields exceed long ones. Markets may expect slower growth and rate cuts. A rise in the spread is called steepening.",
+ "Inspect both yields. Falling short yields may signal cuts in a downturn. Rising long yields can reflect inflation or a higher term premium. Neither is a precise recession clock.","T10Y2Y");
+add(2,"hy","US high-yield credit spread","Daily · option-adjusted spread, 1 month change",
+ ["320 bp","465 bp","610 bp"],["−25 bp","+80 bp","+145 bp"],
+ "This measures the premium investors demand over Treasuries for lower-rated US company bonds, adjusted for embedded options. A jump suggests weaker appetite for credit risk.",
+ "Spreads include liquidity and risk compensation. They do not measure defaults directly. A borrower’s total cost also depends on the underlying Treasury yield.","BAMLH0A0HYM2");
+add(2,"credit","Dollar credit outside the US","Quarterly · yearly growth vs prior reading",
+ ["+5.0%","+1.9%","−2.0%"],["+0.7 pp","−1.2 pp","−3.0 pp"],
+ "The BIS tracks dollar loans and debt securities to non-bank borrowers outside the US. Slowing growth alongside a stronger dollar can point to tighter international funding.",
+ "A slowdown may reflect weak borrowing demand. Check the quarter covered and revisions before relating this to a recent market move.","credit");
+add(3,"stocks","Global equities · MSCI ACWI","Latest close · total return in USD",
+ ["+2.6%","−4.2%","−8.0%"],["1 month","1 month","1 month"],
+ "Large and mid-sized companies across developed and emerging markets reflect expectations for earnings, interest rates and risk. Check that credit conditions agree.",
+ "Large companies and US stocks can dominate the result. A rally can come from lower discount rates even as the economy slows.","eq");
+add(3,"em","Emerging vs developed equities","Latest close · EM minus World, USD total returns",
+ ["+1.1 pp","−2.0 pp","−3.5 pp"],["1 month","1 month","1 month"],
+ "Subtract the MSCI World return from the MSCI Emerging Markets return over the same dates. A positive gap means emerging equities did better. It helps check whether a rally extends beyond developed markets.",
+ "A relative gain can occur when both markets fall. Currency and sector weights affect the comparison. Use the same dividend treatment for both.","em dm");
+add(3,"usd","Broad US dollar","Daily · trade-weighted nominal index",
+ ["−1.3%","+3.8%","+4.4%"],["1 month","1 month","1 month"],
+ "A stronger dollar can make dollar debt and imported commodities more expensive in local currency for unhedged borrowers outside the US.",
+ "Strength may come from US growth, interest-rate differences or a flight to safety. Compare with credit spreads and emerging markets.","DTWEXBGS");
+add(3,"brent","Brent crude","Daily · USD per barrel, 1 month change",
+ ["$76","$106","$60"],["−3%","+18%","−16%"],
+ "Oil affects transport costs, household budgets and exporters’ revenues. Oil rising while industrial activity falls is consistent with a supply problem.",
+ "Prices also respond to demand and inventories. Look at copper, surveys and production news before assigning a cause.","DCOILBRENTEU");
+add(3,"copper","Copper","Monthly · average USD per tonne vs prior month",
+ ["$9,400","$8,900","$7,600"],["+4%","−3%","−12%"],
+ "Wiring, construction and machinery use copper. Higher copper prices alongside rising business activity can support a story of stronger industrial demand.",
+ "Mine closures, inventories and Chinese demand can move prices independently of global output. Compare the same observation months.","copper");
+add(3,"vix","VIX · US expected volatility","Latest close · index points, 1 month change",
+ ["16","27","34"],["−2 pts","+9 pts","+15 pts"],
+ "S&P 500 option prices imply how large a move investors are pricing over roughly the next 30 days. A sustained rise together with wider credit spreads suggests broader stress.",
+ "This is annualized implied volatility. It says nothing certain about the direction of stocks and primarily reflects US risk.","vix");
+add(4,"equity","Equity funds","Quarterly · net sales / opening equity fund assets",
+ ["+0.6%","−0.5%","−1.4%"],["+$180bn","−$150bn","−$420bn"],
+ "Net purchases of stock funds show willingness to commit capital to equities. A rally with net withdrawals deserves a closer look at how broadly investors participated.",
+ "Price appreciation alone increases assets without a subscription. Use reported net sales and compare with the size of the fund category.","flows");
+add(4,"bond","Bond funds","Quarterly · net sales / opening bond fund assets",
+ ["+0.9%","−0.4%","+1.2%"],["+$135bn","−$60bn","+$180bn"],
+ "Inflows may reflect demand for income or a move toward safer assets. Compare with government yields and credit spreads to distinguish the two.",
+ "This includes funds holding riskier corporate debt. Look at the underlying categories before calling the move defensive.","flows");
+add(4,"cash","Money market funds","Quarterly · net sales / opening money fund assets",
+ ["+0.2%","+2.3%","+3.0%"],["+$20bn","+$230bn","+$300bn"],
+ "Inflows indicate demand for short maturities and liquidity. If equities see withdrawals at the same time and spreads widen, a more defensive stance is plausible.",
+ "Attractive short rates and routine cash management can draw inflows even in good times. The three categories do not trace transfers by the same investors.","flows");
+const geo=[
+ ["US",["+0.6%","+0.3%","−0.3%"]],["Euro area",["+0.3%","−0.1%","−0.4%"]],["China",["+0.6%","+0.5%","+0.2%"]],["Japan",["+0.2%","−0.2%","−0.1%"]],["Brazil",["+0.5%","+0.4%","−0.2%"]]
+];
+const geoNote=[
+ "China grew 0.6% after 1.0%. The slowdown matters for exporters even though all five economies expanded.",
+ "Growth diverges. Oil importers face higher costs, while some producers can gain export income.",
+ "Four of five economies contracted. China still expanded, which a single G20 number can hide."
+];
+
+const get=id=>document.getElementById(id);
+const buttons=Array.from(document.querySelectorAll("nav button"));
+function link(ref,label){const [name,url]=sources[ref];return '<a href="'+url+'" rel="noreferrer" target="_blank">'+(label||name)+' ↗</a>'}
+function plot(s){
+ const pt=([x,y])=>[40+(x-46)*47,120-y*170];
+ const points=s.trajectory.map(pt);
+ const last=points[3];
+ return '<div class="plot"><div class="kicker">Activity and prices &nbsp; / &nbsp; Four months</div>'+
+ '<svg viewBox="0 0 442 255" role="img" aria-label="Monthly pairs of global output PMI and change in OECD core inflation in percentage points, oldest first. '+s.trajectory.map(p=>p.join(' and ')).join(', ')+'">'+
+ '<rect x="40" y="12" width="188" height="108" fill="#573e32" opacity=".58"/><rect x="228" y="120" width="188" height="108" fill="#15544f" opacity=".65"/>'+
+ '<path d="M40 12V228H416M40 120H416M228 12V228" fill="none" stroke="#71919c" stroke-dasharray="3 4"/>'+
+ '<text x="54" y="31" class="area hot">Output down · hotter</text><text x="245" y="31" class="area">Output up · hotter</text>'+
+ '<text x="54" y="218" class="area">Output down · cooler</text><text x="245" y="218" class="area now">Output up · cooler</text>'+
+ '<text x="4" y="39">+0.5</text><text x="18" y="124">0</text><text x="6" y="209">−0.5</text>'+
+ '<text x="36" y="247">46</text><text x="217" y="247">50</text><text x="400" y="247">54</text>'+
+ '<polyline points="'+points.map(p=>p.join(",")).join(" ")+'" fill="none" stroke="#94e4cf" stroke-width="2.6"/>'+
+ points.map(([x,y],j)=>'<circle cx="'+x+'" cy="'+y+'" r="'+(j==3?6:4)+'" fill="'+(j==3?'#fff':'#94e4cf')+'" stroke="#122b38" stroke-width="1.5"/>').join('')+
+ '<text x="'+(last[0]+(idx===1?-12:12))+'" text-anchor="'+(idx===1?'end':'start')+'" y="'+(last[1]+4)+'" class="now">Latest</text></svg>'+
+ '<p>Horizontal axis · Global PMI. At 50, output is unchanged.<br>Vertical axis · Change in OECD core inflation, in percentage points. Dots pair readings from the same month.</p></div>'
+}
+function sheet(i){
+ if(i===0)return '<div class="box"><p class="kicker">Regional check &nbsp; / &nbsp; Real GDP, quarter on quarter</p><div class="countries">'+geo.map(([name,v])=>'<div class="country"><span>'+name+'</span><strong>'+v[idx]+'</strong></div>').join("")+'</div><p>'+geoNote[idx]+'</p></div>';
+ if(i===1)return '<div class="box"><p class="kicker">Central banks &nbsp; / &nbsp; Last policy decision</p>'+
+ banks.map(([k,label,rate,move,note,ref])=>'<div class="bank"><div>'+link(ref,k)+' &nbsp; '+label+'</div><strong>'+rate[idx]+'</strong><span>'+move[idx]+'</span><div>'+note+'</div></div>').join('')+
+ '<p>'+scenarios[idx].note+'</p><p style="margin-top:8px">Compare each bank with its own past decisions and local inflation. A cut can follow lower inflation or economic weakness. '+link("bis")+'</p></div>';
+ if(i===4)return '<div class="box"><p class="kicker">Reading fund flows</p>Worldwide regulated open-end funds, based on the reporting markets in the ICI tables. Divide each category’s quarterly net sales by its own assets at the start of the quarter. USD amounts are shown in billions. Coverage differs by country and excludes many institutional portfolios. These figures describe a past quarter.</div>';
+ return "";
+}
+let idx=0;
+function render(i){
+ idx=i;
+ let s=scenarios[i],expanded=[...document.querySelectorAll("details[open]")].map(d=>d.id);
+ buttons.forEach((b,j)=>b.setAttribute("aria-pressed",j===i));
+ get("story").innerHTML='<div class="hero"><div><div class="kicker">Sample &nbsp; / &nbsp; '+s.name+'</div><h2>'+s.title+'</h2><p>'+s.lead+'</p><p class="watch"><b>What to watch</b>'+s.watch+'</p></div>'+plot(s)+'</div><div class="strip">'+s.ids.map((id,j)=>{
+  let r=rows.find(x=>x.id===id);
+  return '<a href="#'+id+'"><small>'+s.focus[j]+' ↘</small><div class="line"><strong>'+r.values[i]+'</strong><span>'+r.changes[i]+'</span></div><span>'+r.label+'</span></a>'
+ }).join("")+'</div>';
+ get("metrics").innerHTML=groups.map(([name,q],g)=>'<section class="group"><div class="printOnly">STATION &nbsp; / &nbsp; World Economy Review &nbsp; / &nbsp; '+s.name+' &nbsp; · &nbsp; Illustrative data</div><h3><span class="num">0'+(g+1)+'</span>'+name+'</h3><p class="prompt">'+q+'</p>'+
+ rows.filter(r=>r.g===g).map(r=>'<details id="'+r.id+'"'+(expanded.includes(r.id)||(!get("metrics").children.length&&r.id==="pmi")?' open':'')+'><summary class="row"><span class="name"><span class="key">'+r.label+'</span><span class="sub">'+r.period+'</span></span><span class="val">'+r.values[i]+'</span><span class="chg">'+r.changes[i]+'</span><span class="toggle" aria-hidden="true"></span></summary><div class="notes"><p>'+r.why+'</p><p>'+r.caveat+'</p>'+r.refs.map(ref=>link(ref)).join(" &nbsp; ")+'</div></details>').join("")+sheet(g)+'</section>').join('');
+ get("tg").innerHTML='<p><b>World Economy · Example</b><br>'+s.title+'</p><p>'+s.brief+'</p><p><b>Policy</b> · '+s.note+'</p><p><b>Funds · last reported quarter</b><br>Stocks '+rows.find(r=>r.id==="equity").changes[i]+' · Bonds '+rows.find(r=>r.id==="bond").changes[i]+' · Money markets '+rows.find(r=>r.id==="cash").changes[i]+'</p><p><b>Watch</b> · '+s.risk+'</p>';
+ document.querySelectorAll(".strip a").forEach(a=>a.onclick=()=>{get(a.hash.slice(1)).open=true});
+ document.querySelectorAll("details").forEach(d=>d.ontoggle=labelButton);
+ labelButton();
+}
+function labelButton(){get("all").textContent=document.querySelector("details:not([open])")?"Expand all":"Collapse all"}
+function setAll(value){document.querySelectorAll("details").forEach(d=>d.open=value);labelButton()}
+get("all").onclick=()=>setAll(!!document.querySelector("details:not([open])"));
+const slugs=["cooling","supply","slowdown"];
+buttons.forEach((b,i)=>b.onclick=()=>{render(i);history.replaceState(null,"","?scenario="+slugs[i])});
+get("copy").onclick=async()=>{
+ try{await navigator.clipboard.writeText(get("tg").innerText+"\n\nFull example · https://konflic.github.io/tmp-host/world-economy/?scenario="+slugs[idx]);get("copy").textContent="Copied sample"}
+ catch{const range=document.createRange();range.selectNodeContents(get("tg"));const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);get("copy").textContent="Selected for copying"}
+ setTimeout(()=>get("copy").textContent="Copy sample summary",2400);
+};
+let before=[];
+window.onbeforeprint=()=>{before=[...document.querySelectorAll("details[open]")];setAll(true)};
+window.onafterprint=()=>{setAll(false);before.forEach(d=>d.open=true)};
+render(Math.max(0,slugs.indexOf(new URLSearchParams(location.search).get("scenario"))));
+if(location.hash){let el=get(location.hash.slice(1));if(el&&el.tagName==="DETAILS"){el.open=true;el.scrollIntoView()}}
+</script></body></html>
